@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import instagramIcon from '../../../../assets/icons/InstagramGray.svg';
 import linkedinIcon from '../../../../assets/icons/LinkedinGray.svg';
-import githubIcon from '../../../../assets/icons/GithubGray.svg';
 import postIcon from '../../../../assets/icons/InfoGray.svg';
 import SpeakerModal from '../../../Common/SpeakerModal';
 
@@ -19,9 +17,10 @@ interface ProfileProps {
   talkTitle?: string;
   talkInfo?: string;
   photoPosition?: string;
+  showInfo?: boolean;
 }
 
-export default function ProfileCard({ photoUrl, name, role, description, links, speakerInfo, talkTitle, talkInfo, photoPosition }: ProfileProps) {
+export default function ProfileCard({ photoUrl, name, role, description, links, speakerInfo, talkTitle, talkInfo, photoPosition, showInfo = true }: ProfileProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleInfoClick = (e: React.MouseEvent) => {
@@ -57,29 +56,33 @@ export default function ProfileCard({ photoUrl, name, role, description, links, 
           </a>
         )}
 
-        <button
-          onClick={handleInfoClick}
-          aria-label="Informações da Palestra"
-          className="rounded-full p-1 hover:bg-gray-200 transition-transform transform hover:scale-110 cursor-pointer"
-        >
-          <img src={postIcon} alt="Info" />
-        </button>
+        {showInfo && (
+          <button
+            onClick={handleInfoClick}
+            aria-label="Informações da Palestra"
+            className="rounded-full p-1 hover:bg-gray-200 transition-transform transform hover:scale-110 cursor-pointer"
+          >
+            <img src={postIcon} alt="Info" />
+          </button>
+        )}
       </div>
     </div>
 
-    <SpeakerModal
-      isOpen={isModalOpen}
-      onClose={() => setIsModalOpen(false)}
-      photoUrl={photoUrl}
-      name={name}
-      role={role}
-      description={description}
-      speakerInfo={speakerInfo}
-      talkTitle={talkTitle}
-      talkInfo={talkInfo}
-      photoPosition={photoPosition}
-      links={links}
-    />
+    {showInfo && (
+      <SpeakerModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        photoUrl={photoUrl}
+        name={name}
+        role={role}
+        description={description}
+        speakerInfo={speakerInfo}
+        talkTitle={talkTitle}
+        talkInfo={talkInfo}
+        photoPosition={photoPosition}
+        links={links}
+      />
+    )}
     </>
   );
 }

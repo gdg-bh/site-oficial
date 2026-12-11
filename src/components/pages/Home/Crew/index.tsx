@@ -1,10 +1,9 @@
 import { Carousel } from '../../../Common/Carousel';
 import ProfileCard from '../../DevFest/ProfileCard';
 
-import organizers from '../../../../assets/organizers/organizers.jpg';
+// import organizers from '../../../../assets/organizers/organizers.jpg';
 import fernanda from '../../../../assets/organizers/Fernanda.jpeg';
 import guilherme from '../../../../assets/organizers/Guilherme.jpg';
-import juliana from '../../../../assets/organizers/Juliana.jpg';
 import rayan from '../../../../assets/organizers/Rayan.jpeg';
 import { SectionTitle } from '../../../Common/SectionTitle';
 
@@ -16,7 +15,7 @@ export default function Crew() {
             photoUrl: fernanda,
             name: 'Fernanda Rezende',
             role: 'Product Manager',
-            description: 'Organizadora GDG BH | Embaixadora Women Techmakers',
+            description: 'Organizadora GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/ferezendee/' },
         },
         {
@@ -25,13 +24,6 @@ export default function Crew() {
             role: 'Software Developer',
             description: 'Organizador GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/guilhermeradicchi/' },
-        },
-        {
-            photoUrl: juliana,
-            name: 'Juliana Ribeiro',
-            role: 'Product Designer',
-            description: 'Organizadora GDG BH',
-            links: { linkedin: 'https://www.linkedin.com/in/julianarib/'},
         },
         {
             photoUrl: rayan,
@@ -49,7 +41,7 @@ export default function Crew() {
                 className="max-h-[4000px] object-cover object-[50%_22%] mx-auto lg:w-10/12 mb-20 mt-10 rounded rounded-xl"
                 src={organizers}
             ></img> */}
-            <Carousel count={speakers.length}>
+            <Carousel count={speakers.length} viewCount={3}>
                 {speakers.map((card, index) => (
                     <ProfileCard
                         key={index}
@@ -58,6 +50,7 @@ export default function Crew() {
                         role={card.role}
                         description={card.description}
                         links={card.links}
+                        showInfo={false}
                     />
                 ))}
             </Carousel>

@@ -2,19 +2,22 @@ import { SectionTitle } from '../../../Common/SectionTitle';
 
 export default function About() {
     return (
-        <section id="about" className="mx-auto w-10/12 lg:w-12/12 bg-white rounded rounded-xl px-3 px-lg-8 py-12 mb-16">
+        <section
+            id="about"
+            className="relative mx-auto mb-16 mt-6 w-[calc(100%_-_2rem)] max-w-7xl rounded-xl bg-white px-5 py-8 sm:w-[calc(100%_-_4rem)] sm:px-8 md:mt-8 md:py-10 lg:mt-10 lg:w-[94%] lg:px-16"
+        >
             <SectionTitle text="Sobre o" highlight="GDG" />
-            <p className="mx-auto w-12/12 lg:w-6/12 mb-10 mt-4 md:mt-3 text-center text-subtitle-color font-normal text-base">
+            <p className="mx-auto mb-8 mt-4 max-w-xl text-center text-base font-normal text-subtitle-color md:mb-10 md:mt-3">
                 O GDG (Google Developer Groups) é uma comunidade global de desenvolvedores de tecnologia interessados em aprender e se conectar.
             </p>
-            <div className="flex flex-col md:flex-row px-4 md:px-12 gap-8">
-                <div className="p-4 flex-1">
+            <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+                <div>
                     <h3 className="text-google-blue text-base font-medium">Nossa missão</h3>
                     <p className="text-sm text-gray-600">
                         Fortalecer a comunidade de tecnologia em Belo Horizonte, promovendo aprendizado contínuo, diversidade e colaboração por meio de eventos, conexões e iniciativas que inspiram pessoas a crescerem juntas e transformarem a sociedade com tecnologia.
                     </p>
                 </div>
-                <div className="p-4 flex-1">
+                <div>
                     <h3 className="text-google-blue text-base font-medium">O que fazemos</h3>
                     <p className="text-sm text-gray-600">
                         No GDG Belo Horizonte, criamos espaços para aprendizado, troca de experiências e conexões dentro da comunidade de tecnologia. Organizamos eventos como meetups, workshops e grandes eventos, trazendo conteúdos técnicos, histórias inspiradoras e oportunidades de networking.
@@ -100,9 +103,6 @@ export default function About() {
                     bottom: -45px;
                     left: 60%;
                     animation: circular-move-3 12s linear infinite;
-                }
-                section {
-                    position: relative;
                 }
                 @keyframes circular-move-1 {
                     0%   { transform: translate(0, 0); }
