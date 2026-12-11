@@ -1,24 +1,18 @@
-import emailIcon from '../../../assets/icons/EmailWhite.svg';
 import instagramIcon from '../../../assets/icons/InstagramWhite.svg';
 import linkedinIcon from '../../../assets/icons/LinkedinWhite.svg';
-import symplaIcon from '../../../assets/icons/SymplaWhite.svg';
 import whatsappIcon from '../../../assets/icons/WppWhite.svg';
-import facebookIcon from '../../../assets/icons/FacebookWhite.svg';
 import twitterIcon from '../../../assets/icons/XWhite.svg';
 import logoGdg from '../../../assets/logos/logo-gdg-white.svg';
 
 export function Footer() {
     const socialIcons = [
-        { icon: emailIcon, alt: 'Email', href: 'mailto:gdgbhz@gmail.com' },
         { icon: instagramIcon, alt: 'Instagram', href: 'https://www.instagram.com/gdg_bh/' },
         { icon: linkedinIcon, alt: 'LinkedIn', href: 'https://www.linkedin.com/company/gdg-bh/' },
-        { icon: symplaIcon, alt: 'Sympla', href: 'https://www.sympla.com.br/produtor/gdgbh' },
         {
             icon: whatsappIcon,
             alt: 'WhatsApp',
             href: 'https://chat.whatsapp.com/KTJwo0KIgQGJj3d2iU4viC',
         },
-        { icon: facebookIcon, alt: 'Facebook', href: 'https://www.facebook.com/gdgbh/' },
         { icon: twitterIcon, alt: 'Twitter', href: 'https://x.com/gdg_bh' },
     ];
 
@@ -49,15 +43,11 @@ export function Footer() {
                                         src={social.icon}
                                         alt={social.alt}
                                         className={`${
-                                            social.alt === 'Sympla'
-                                                ? 'w-7 h-7'
-                                                : social.alt === 'WhatsApp'
-                                                  ? 'w-6 h-6'
-                                                  : social.alt === 'Facebook'
-                                                    ? 'w-6 h-6'
-                                                    : social.alt === 'Twitter'
-                                                      ? 'w-5 h-5'
-                                                      : 'w-7 h-7'
+                                            social.alt === 'WhatsApp'
+                                                ? 'w-6 h-6'
+                                                : social.alt === 'Twitter'
+                                                  ? 'w-5 h-5'
+                                                  : 'w-7 h-7'
                                         }`}
                                     />
                                 </a>

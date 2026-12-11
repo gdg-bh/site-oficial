@@ -1,7 +1,17 @@
 ﻿import { SectionTitle } from '../../../Common/SectionTitle';
 import { EventInformationCard } from '../../DevFest/EventInformationCard';
+import { EventPhotoGallery } from '../../../Common/EventPhotoGallery';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 // import callForPapersBanner from '../../../../assets/pages/devfest2026/Call4pappers.png';
+
+const photos = Object.entries(
+    import.meta.glob<string>(
+        '../../../../assets/pages/devfest2026/Foto[0-9]*.jpg',
+        { eager: true, import: 'default' }
+    )
+)
+    .sort(([first], [second]) => first.localeCompare(second, 'pt-BR', { numeric: true }))
+    .map(([, photo]) => photo);
 
 export default function AboutDevfest2026() {
     return (
@@ -82,6 +92,12 @@ export default function AboutDevfest2026() {
                     </div>
                 </div>
             </section>
+
+            <EventPhotoGallery
+                eventName="DevFest BH 2026"
+                photos={photos}
+                albumUrl="https://drive.google.com/drive/u/2/folders/1799N6VdFBUMyuVIBpvoPkISKDc35jr6D"
+            />
 
             <section className="flex flex-col xl:flex-row items-center py-24 xl:p-32 justify-center gap-12 bg-gradient-to-r from-[#EBF3FC] via-[#EAF7F4] to-[#E9F9EF]">
                 <div className="flex flex-col gap-6">

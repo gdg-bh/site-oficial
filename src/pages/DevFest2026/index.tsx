@@ -1,4 +1,4 @@
-import { Calendar, MapPin } from 'lucide-react';
+// import { Calendar, MapPin } from 'lucide-react';
 import devfestBg from '../../assets/pages/devfest2026/Img Header.png';
 import { HeroEvent } from '../../components/Common/HeroEvent';
 import AboutDevfest2026 from '../../components/pages/DevFest2026/AboutDevfest2026';
@@ -9,7 +9,8 @@ import Sponsors2026 from '../../components/pages/DevFest2026/Sponsors2026';
 export function DevFest2026() {
     return (
         <>
-            <HeroEvent title="DevFest 2026" location="Belo Horizonte" bgImage={devfestBg}>
+            <HeroEvent title="DevFest 2026" location="Belo Horizonte" bgImage={devfestBg} showMask={false}>
+                {/*
                 <div className="mt-8 bg-white rounded-2xl drop-shadow-title px-6 py-6 md:px-10 md:py-8 flex flex-col items-center gap-4 max-w-4xl z-[1] w-full md:w-auto mx-4 md:mx-0">
                     <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full text-google-gray text-sm md:text-base">
                         <div className="flex items-center gap-2">
@@ -55,6 +56,7 @@ export function DevFest2026() {
                         Garanta seu ingresso
                     </a>
                 </div>
+                */}
             </HeroEvent>
             <AboutDevfest2026 />
             <Speakers2026 />
