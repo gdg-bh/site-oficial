@@ -90,7 +90,7 @@ export function Carousel({ count = 5, viewCount = 4, children }: CarouselSlotsPr
         <div className="relative w-full max-w-7xl mx-auto">
             <div className="relative p-4">
                 <div
-                    className="absolute top-[-60px] right-8 xl:right-0 flex items-center gap-6"
+                    className="mb-4 flex items-center justify-end gap-6 lg:absolute lg:-top-[60px] lg:right-8 lg:mb-0 xl:right-0"
                     style={
                         windowWidth > 1200 && count <= viewCount && index == 0
                             ? { display: 'none' }

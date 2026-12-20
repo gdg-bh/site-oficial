@@ -20,7 +20,7 @@ export default function Crew() {
         },
         {
             photoUrl: guilherme,
-            name: 'Guilherme Radicchi',
+            name: 'Guilherme Lobato',
             role: 'Software Developer',
             description: 'Organizador GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/guilhermeradicchi/' },
