@@ -1,132 +1,52 @@
-import { SectionTitle } from '../../../Common/SectionTitle';
+import { contactLink } from '../contact';
 
 export default function About() {
     return (
-        <section
-            id="about"
-            className="relative mx-auto mb-16 mt-6 w-[calc(100%_-_2rem)] max-w-7xl rounded-xl bg-white px-5 py-8 sm:w-[calc(100%_-_4rem)] sm:px-8 md:mt-8 md:py-10 lg:mt-10 lg:w-[94%] lg:px-16"
-        >
-            <SectionTitle text="Sobre o" highlight="GDG" />
-            <p className="mx-auto mb-8 mt-4 max-w-xl text-center text-base font-normal text-subtitle-color md:mb-10 md:mt-3">
-                O GDG (Google Developer Groups) é uma comunidade global de desenvolvedores de tecnologia interessados em aprender e se conectar.
-            </p>
-            <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-                <div>
-                    <h3 className="text-google-blue text-base font-medium">Nossa missão</h3>
-                    <p className="text-sm text-gray-600">
-                        Fortalecer a comunidade de tecnologia em Belo Horizonte, promovendo aprendizado contínuo, diversidade e colaboração por meio de eventos, conexões e iniciativas que inspiram pessoas a crescerem juntas e transformarem a sociedade com tecnologia.
-                    </p>
-                </div>
-                <div>
-                    <h3 className="text-google-blue text-base font-medium">O que fazemos</h3>
-                    <p className="text-sm text-gray-600">
-                        No GDG Belo Horizonte, criamos espaços para aprendizado, troca de experiências e conexões dentro da comunidade de tecnologia. Organizamos eventos como meetups, workshops e grandes eventos, trazendo conteúdos técnicos, histórias inspiradoras e oportunidades de networking.
-                    </p>
-                </div>
+        <section id="about" className="bg-white px-5 py-12 text-center sm:px-8 md:py-16">
+            <div className="mx-auto max-w-3xl">
+                <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                    Sobre o{' '}
+                    <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+                        GDG BH
+                    </span>
+                </h2>
+                <p className="mt-6 text-lg leading-relaxed text-slate-700 sm:text-xl">
+                    O GDG BH é uma comunidade de tecnologia de Belo Horizonte. Nossos eventos são
+                    abertos a todas as pessoas que gostam de tecnologia ou têm curiosidade sobre o
+                    assunto, mesmo que nunca tenham programado ou trabalhem em outra área.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600">
+                    Fazemos parte da rede mundial Google Developer Groups. Organizamos encontros,
+                    palestras e oficinas em que você pode conhecer pessoas, tirar dúvidas,
+                    experimentar novas ferramentas e compartilhar o que aprendeu.
+                </p>
             </div>
-            <div className="cursor-1 text-[#8AB4F8] hidden lg:block">
-                <svg
-                    version="1.1"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 512 512"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <style type="text/css" />
-                    <path
-                        d="m106.66 8.16c-25.2-19.61-61.93-1.64-61.93 30.29v435.11c0 36.38 45.91 52.34 68.47 23.8l107.21-135.59c8.01-10.13 20.2-16.03 33.11-16.03h175.29c36.54 0 52.4-46.23 23.56-68.66l-345.71-268.92z"
-                        className="st0"
-                        fill="currentColor"
-                    />
-                </svg>
+        </section>
+    );
+}
 
-                <span className="text-black rounded-tl-sm px-2 py-1 ml-3 mt-1 inline-block rounded-tr-lg rounded-bl-lg rounded-br-lg bg-[#8AB4F8] font-medium">
-                    Carreira em Tech
-                </span>
-            </div>
-            <div className="cursor-2 text-[#FBBC04] hidden lg:block">
-                <svg
-                    version="1.1"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 512 512"
-                    xmlns="http://www.w3.org/2000/svg"
+export function CodeOfConduct() {
+    return (
+        <section id="conduta" className="bg-white px-5 py-14 sm:px-8 md:py-20">
+            <div className="mx-auto max-w-4xl">
+                <h2 className="text-3xl font-bold tracking-tight">Código de conduta</h2>
+                <p className="mt-5 leading-relaxed text-slate-600">
+                    Respeite as diferenças, ouça sem interromper e peça permissão antes de
+                    fotografar ou gravar alguém. Nos encontros e nos canais da comunidade, trate
+                    cada pessoa com respeito. Assédio, intimidação e discriminação não têm espaço
+                    aqui.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-600">
+                    Se você presenciar ou passar por uma situação de desrespeito, procure a equipe
+                    organizadora no evento ou escreva para nós.
+                </p>
+                <a
+                    href={contactLink('Código de conduta do GDG BH')}
+                    className="mt-5 inline-block font-medium text-blue-700 hover:underline"
                 >
-                    <style type="text/css" />
-                    <path
-                        d="m106.66 8.16c-25.2-19.61-61.93-1.64-61.93 30.29v435.11c0 36.38 45.91 52.34 68.47 23.8l107.21-135.59c8.01-10.13 20.2-16.03 33.11-16.03h175.29c36.54 0 52.4-46.23 23.56-68.66l-345.71-268.92z"
-                        className="st0"
-                        fill="currentColor"
-                    />
-                </svg>
-
-                <span className="text-black rounded-tl-sm px-2 py-1 ml-3 mt-1 inline-block rounded-tr-lg rounded-bl-lg rounded-br-lg bg-[#FBBC04] font-medium">
-                    Muuuito Networking
-                </span>
+                    Falar com a organização
+                </a>
             </div>
-            <div className="cursor-3 text-[#81C995] hidden lg:block">
-                <svg
-                    version="1.1"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 512 512"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <style type="text/css" />
-                    <path
-                        d="m106.66 8.16c-25.2-19.61-61.93-1.64-61.93 30.29v435.11c0 36.38 45.91 52.34 68.47 23.8l107.21-135.59c8.01-10.13 20.2-16.03 33.11-16.03h175.29c36.54 0 52.4-46.23 23.56-68.66l-345.71-268.92z"
-                        className="st0"
-                        fill="currentColor"
-                    />
-                </svg>
-
-                <span className="text-black rounded-tl-sm px-2 py-1 ml-3 mt-1 inline-block rounded-tr-lg rounded-bl-lg rounded-br-lg bg-[#81C995] font-medium">
-                    Comunidade
-                </span>
-            </div>
-            <style>
-                {`
-                .cursor-1 {
-                    position: absolute;
-                    top: 60px;
-                    left: 16px;
-                    animation: circular-move-1 10s linear infinite;
-                }
-                .cursor-2 {
-                    position: absolute;
-                    top: 48px;
-                    right: 16px;
-                    animation: circular-move-2 8s linear infinite;
-                }
-                .cursor-3 {
-                    position: absolute;
-                    bottom: -45px;
-                    left: 60%;
-                    animation: circular-move-3 12s linear infinite;
-                }
-                @keyframes circular-move-1 {
-                    0%   { transform: translate(0, 0); }
-                    25%  { transform: translate(30px, -30px); }
-                    50%  { transform: translate(0px, -60px); }
-                    75%  { transform: translate(-30px, -30px); }
-                    100% { transform: translate(0, 0); }
-                }
-                @keyframes circular-move-2 {
-                    0%   { transform: translate(0, 0); }
-                    25%  { transform: translate(-25px, -25px); }
-                    50%  { transform: translate(0px, -50px); }
-                    75%  { transform: translate(25px, -25px); }
-                    100% { transform: translate(0, 0); }
-                }
-                @keyframes circular-move-3 {
-                    0%   { transform: translate(0, 0); }
-                    25%  { transform: translate(20px, -20px); }
-                    50%  { transform: translate(0px, -40px); }
-                    75%  { transform: translate(-20px, -20px); }
-                    100% { transform: translate(0, 0); }
-                }
-            `}
-            </style>
         </section>
     );
 }

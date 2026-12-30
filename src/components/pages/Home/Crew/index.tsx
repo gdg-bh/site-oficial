@@ -14,28 +14,25 @@ export default function Crew() {
         {
             photoUrl: fernanda,
             name: 'Fernanda Rezende',
-            role: 'Product Manager',
             description: 'Organizadora GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/ferezendee/' },
         },
         {
             photoUrl: guilherme,
             name: 'Guilherme Lobato',
-            role: 'Software Developer',
             description: 'Organizador GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/guilhermeradicchi/' },
         },
         {
             photoUrl: rayan,
             name: 'Rayan Costa',
-            role: 'GRC Analyst',
             description: 'Organizador GDG BH',
             links: { linkedin: 'https://www.linkedin.com/in/rayancrodrigues/' },
         },
     ];
 
     return (
-        <section className="mb-24 overflow-hidden">
+        <section id="organizadores" className="bg-[#eff4fb] py-20 overflow-hidden">
             <SectionTitle text="Time de" highlight="Organizadores" />
             {/* <img
                 className="max-h-[4000px] object-cover object-[50%_22%] mx-auto lg:w-10/12 mb-20 mt-10 rounded rounded-xl"
@@ -47,7 +44,6 @@ export default function Crew() {
                         key={index}
                         photoUrl={card.photoUrl}
                         name={card.name}
-                        role={card.role}
                         description={card.description}
                         links={card.links}
                         showInfo={false}

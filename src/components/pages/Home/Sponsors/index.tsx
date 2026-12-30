@@ -1,3 +1,4 @@
+import { contactEmail } from '../contact';
 import ContinuousSlider from '../../../Common/ContinuousSlider';
 
 import pucminas from '../../../../assets/logos/puc-minas.png';
@@ -23,8 +24,8 @@ export default function Sponsors() {
 
     return (
         <>
-            <section className="bg-[#FFF] py-20 overflow-hidden">
-                <SectionTitle text="Marcas que já" highlight="nos apoiaram" />
+            <section id="patrocinio" className="bg-white py-20 overflow-hidden">
+                <SectionTitle text="Quem já apoiou o" highlight="GDG BH" />
                 <p className="mx-auto w-10/12 lg:w-6/12 mb-16 mt-4 md:mt-3 text-center text-subtitle-color font-normal text-base">
                     {/*
                 Temos orgulho de fazer parceria com líderes do setor que compartilham nossa
@@ -42,19 +43,18 @@ export default function Sponsors() {
                     ))}
                 </ContinuousSlider>
             </section>
-            <section className="bg-white pb-16">
-                <div className="py-10 bg-gradient-to-r from-[#EBF3FC] via-[#EAF7F4] to-[#E9F9EF] text-center w-full max-w-7xl mx-auto rounded-xl">
-                    <h1 className="text-google-blue font-semibold text-2xl text-center mb-5">
+            <section className="bg-gradient-to-r from-[#EBF3FC] via-[#EAF7F4] to-[#E9F9EF] px-5 py-14">
+                <div className="text-center w-full max-w-7xl mx-auto">
+                    <h2 className="text-google-blue font-semibold text-2xl text-center mb-5">
                         Seja um Patrocinador
-                    </h1>
+                    </h2>
                     <p className="text-subtitle-color font-normal text-sm w-4/5 md:w-1/2 mx-auto mb-8">
                         Interessado em se tornar um patrocinador? Entre em contato conosco pelo
-                        e-mail <strong>gdgbhz@gmail.com</strong> para saber mais sobre as
+                        e-mail <strong>{contactEmail}</strong> para saber mais sobre as
                         oportunidades de parceria e como sua empresa pode se envolver.
                     </p>
                     <a
-                        href="mailto:gdgbhz@gmail.com"
-                        target="_blank"
+                        href={`mailto:${contactEmail}`}
                         className="bg-google-blue hover:bg-blue-600 outline-none text-white px-6 py-3 rounded-lg font-normal transition-colors duration-200 shadow-soft cursor-pointer"
                     >
                         Entre em contato

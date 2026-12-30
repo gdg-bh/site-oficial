@@ -34,7 +34,7 @@ export default function Impact() {
         },
     ];
     return (
-        <section className="py-20 overflow-hidden">
+        <section className="bg-[#eff4fb] py-20 overflow-hidden">
             <SectionTitle text="Nosso" highlight="impacto" />
             <p className="mx-auto w-10/12 lg:w-6/12 mb-2 mt-4 md:mt-3 text-center text-subtitle-color font-normal text-base">
                 Construindo uma comunidade de desenvolvedores mais forte por meio do
@@ -43,7 +43,7 @@ export default function Impact() {
             <p className="mx-auto text-sm w-10/12 lg:w-7/12 text-center text-subtitle-color mb-16">
                 *informações contabilizadas a partir de 2022
             </p>
-            <div className="flex flex-col md:flex-row mx-auto w-10/12 lg:w-8/12 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mx-auto max-w-6xl px-5 sm:px-8 gap-6">
                 {cards.map((card, idx) => (
                     <InfoCard
                         key={idx}

@@ -1,28 +1,22 @@
-import Sponsors from '../../components/pages/Home/Sponsors';
-import Ideas from '../../components/pages/Home/Ideas';
-
-import heroBG from '../../assets/pages/home/bg.jpeg';
 import { Hero } from '../../components/pages/Home/Hero';
-import About from '../../components/pages/Home/About';
 import Impact from '../../components/pages/Home/Impact';
+import Participation from '../../components/pages/Home/Participation';
+import About, { CodeOfConduct } from '../../components/pages/Home/About';
 import Crew from '../../components/pages/Home/Crew';
-// import PastEvents from '../../components/pages/Home/PastEvents';
+import Sponsors from '../../components/pages/Home/Sponsors';
+import FAQ from '../../components/pages/Home/FAQ';
 
 export function Home() {
     return (
-        <>
-            <Hero
-                title="Google Developer Group"
-                location="Belo Horizonte"
-                text="Aprenda, conecte-se e evolua com uma comunidade inclusiva de desenvolvedores apaixonados por tecnologia."
-                bgImage={heroBG}
-            />
+        <div className="text-gray-900">
+            <Hero />
             <About />
             <Impact />
+            <Participation />
             <Crew />
-            {/* <PastEvents /> */}
             <Sponsors />
-            <Ideas />
-        </>
+            <CodeOfConduct />
+            <FAQ />
+        </div>
     );
 }

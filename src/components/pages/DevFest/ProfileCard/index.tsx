@@ -6,7 +6,7 @@ import SpeakerModal from '../../../Common/SpeakerModal';
 interface ProfileProps {
   photoUrl: string;
   name: string;
-  role: string;
+  role?: string;
   description: string;
   links: {
     linkedin?: string;
@@ -20,7 +20,7 @@ interface ProfileProps {
   showInfo?: boolean;
 }
 
-export default function ProfileCard({ photoUrl, name, role, description, links, speakerInfo, talkTitle, talkInfo, photoPosition, showInfo = true }: ProfileProps) {
+export default function ProfileCard({ photoUrl, name, role = '', description, links, speakerInfo, talkTitle, talkInfo, photoPosition, showInfo = true }: ProfileProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleInfoClick = (e: React.MouseEvent) => {
@@ -40,7 +40,7 @@ export default function ProfileCard({ photoUrl, name, role, description, links, 
         />
 
       <h3 className="text-lg font-medium text-gray-900">{name}</h3>
-      <p className="text-lg font-light text-gray-600">{role}</p>
+      {role && <p className="text-lg font-light text-gray-600">{role}</p>}
       <p className="text-md leading-[18px] text-gray-600 mt-1">{description}</p>
 
       <div className="flex items-center gap-3 mt-4">
