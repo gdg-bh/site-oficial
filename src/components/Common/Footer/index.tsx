@@ -17,7 +17,7 @@ export function Footer() {
     ];
 
     return (
-        <footer className="bg-[#21242C] text-white">
+        <footer id="contato" className="bg-[#21242C] text-white">
             <div className="max-w-7xl mx-auto px-4 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                     <div className="space-y-6">
@@ -57,7 +57,7 @@ export function Footer() {
 
                     <div className="space-y-4">
                         <h4 className="text-white text-xl font-semibold">E-mail</h4>
-                        <p className="text-[#FFFFFF66] text-lg">gdgbhz@gmail.com</p>
+                        <a href="mailto:gdgbhz@gmail.com" className="inline-block text-lg text-gray-300 hover:underline">gdgbhz@gmail.com</a>
                     </div>
                 </div>
 

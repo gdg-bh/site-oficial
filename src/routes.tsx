@@ -17,16 +17,29 @@ import { GDGBHMeet2 } from './pages/GDGBHMeet2';
 import { IWD2026 } from './pages/IWD2026';
 
 
-function ScrollToTop() {
-    const { pathname } = useLocation();
-    useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [pathname]);
+function ScrollToDestination() {
+    const { pathname, hash, key } = useLocation();
+
+    useEffect(() => {
+        const section = pathname === '/' && hash && document.getElementById(hash.slice(1));
+        if (section) {
+            section.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'instant'
+                    : 'smooth',
+            });
+        } else {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+    }, [pathname, hash, key]);
+
     return null;
 }
 
 export function AppRoutes() {
     return (
         <BrowserRouter>
-            <ScrollToTop />
+            <ScrollToDestination />
             <Routes>
                 <Route path="/" element={<BasePage />}>
                     <Route index element={<Home />} />

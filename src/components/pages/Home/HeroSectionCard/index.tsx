@@ -1,29 +1,66 @@
-import { Calendar, MapPin } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { pastEvents } from '../../../../pastEvents';
 
-export function HeroSectionCard() {
+export interface UpcomingEvent {
+    name: string;
+    date: string;
+    location: string;
+    path: string;
+}
+
+export function HeroSectionCard({ event }: { event?: UpcomingEvent }) {
+    const latest = pastEvents[0];
+    const lastEvent = latest.events[0];
+
     return (
-        <div className="mt-8 bg-white rounded-2xl drop-shadow-title px-6 py-6 md:px-10 md:py-8 flex flex-col items-center w-[100%] max-w-[480px] z-[1]">
-            <span>Próximo evento</span>
-            <h3 className="text-google-blue text-xl font-bold mb-4">DevFest BH 2026</h3>
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-center gap-6 w-full text-google-gray text-sm md:text-base mb-4">
-                <div className="flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-google-blue" />
-                    <span>31 de outubro</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-google-blue" />
-                    <span>Belo Horizonte</span>
-                </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row w-[100%] gap-4">
-                <a
-                    href="/devfest-2026"
-                    className="w-full bg-google-blue hover:bg-blue-600 outline-none text-white text-center px-3 py-3 border border-black/20 rounded-lg font-normal transition-colors duration-200 shadow-soft"
+        <aside
+            aria-labelledby="next-event"
+            className="rounded-3xl border border-slate-200 border-t-[5px] border-t-google-blue bg-white p-6 shadow-soft sm:p-8"
+        >
+            <h2 id="next-event" className="font-medium text-[#1967d2]">
+                Próximo evento
+            </h2>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
+                {event?.name ?? 'Em breve'}
+            </p>
+            {!event && (
+                <p className="mt-3 leading-relaxed text-gray-600">
+                    Ainda não temos uma data marcada. Você pode pedir à equipe um aviso por e-mail
+                    quando as inscrições abrirem.
+                </p>
+            )}
+            <dl className="my-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-gray-800">
+                <dt className="flex items-center gap-2 text-gray-600">
+                    <CalendarDays size={18} aria-hidden="true" />
+                    Data
+                </dt>
+                <dd>{event?.date ?? 'A confirmar'}</dd>
+                <dt className="flex items-center gap-2 text-gray-600">
+                    <MapPin size={18} aria-hidden="true" />
+                    Local
+                </dt>
+                <dd>{event?.location ?? 'A confirmar'}</dd>
+            </dl>
+            {event ? (
+                <Link
+                    to={event.path}
+                    className="inline-flex rounded-full bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800"
                 >
-                    Saiba mais
-                </a>
-            </div>
-        </div>
+                    Ver detalhes e inscrição
+                </Link>
+            ) : (
+                <div className="border-t border-slate-200 pt-5 text-sm text-gray-600">
+                    Último evento{lastEvent.date && ' · ' + lastEvent.date}
+                    <Link
+                        to={lastEvent.path}
+                        className="mt-1 flex items-center gap-1 text-base font-medium text-blue-700 hover:underline"
+                    >
+                        {lastEvent.name} {latest.year}
+                        <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                </div>
+            )}
+        </aside>
     );
 }
